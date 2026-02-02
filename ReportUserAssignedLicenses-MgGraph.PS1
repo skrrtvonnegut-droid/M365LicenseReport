@@ -259,6 +259,7 @@ ForEach ($User in $Users) {
         $ReportLine = [PSCustomObject][Ordered]@{ 
           User        = $User.Id
           Name        = $User.DisplayName 
+          Title       = $User.JobTitle
           Sku         = $S.SkuId
           Method      = "Direct"  
           Country     = $User.Country
@@ -273,6 +274,7 @@ ForEach ($User in $Users) {
         $ReportLine = [PSCustomObject][Ordered]@{ 
           User        = $User.Id
           Name        = $User.DisplayName
+          Title       = $User.JobTitle
           Sku         = $S.SkuId
           Method      = "Group" 
           Country     = $User.Country
@@ -419,6 +421,7 @@ If ($PricingInfoAvailable) {
     $SkuReportLine = [PSCustomObject][Ordered]@{  
       User        = $Item.User
       Name        = $Item.name
+      Title       = $Item.Title
       Sku         = $Item.Sku
       SkuName     = ($SkuHashTable[$Item.Sku])
       Method      = $Item.Method
@@ -614,7 +617,7 @@ If ($NoCompany) {
       [float]$AnnualCost = 0; [float]$AnnualCostLicense = 0; $AnnualCostLicenseFormatted = $null
       $SkuHTMLFooter = $null; [float]$AnnualCost = $null; $AnnualCostLicense = $null
       $SkuHeader = ("<h3>{0}</h3>" -f $SkuHashTable[$Sku])
-      $AssignedSkus = $CompanyAssignments | Where-Object {$_.Sku -eq $Sku} | Select-Object Sku, Name, SkuName, Country, Department, Company 
+      $AssignedSkus = $CompanyAssignments | Where-Object {$_.Sku -eq $Sku} | Select-Object Sku, Name, Title, SkuName, Country, Department, Company 
       $LicenseCostSKU = $PricingHashTable[$Sku]
       [float]$LicenseCostCents = [float]$LicenseCostSKU * 100
       If ($LicenseCostCents -gt 0) {
