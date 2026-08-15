@@ -1,0 +1,16 @@
+schema_version: 1
+artifact:
+  id: code.m365.license-report
+  name: Microsoft 365 License Report
+  type: code
+  canonical_home: github
+  lifecycle: active
+  classification: public
+  domains:
+    - microsoft-365
+    - licensing
+    - powershell
+    - automation
+  entrypoint: ReportUserAssignedLicenses-MgGraph.PS1
+provenance:
+  adapted_from: Office365ITPros/ReportUserAssignedLicenses-MgGraph.PS1
